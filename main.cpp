@@ -1,4 +1,7 @@
-#include "cinema.h"
+#include <iostream>
+#include "tubes.h"
+
+using namespace std;
 
 int main()
 {
@@ -7,7 +10,7 @@ int main()
 
     ListFilm L;
     createListFilm(L);
-    isiDataDummy(L);   // hapus baris ini jika ingin mulai dari data kosong
+    isiDataDummy(L);
 
     while (!selesai){
         tampilan();
