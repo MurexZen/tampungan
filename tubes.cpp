@@ -302,6 +302,7 @@ void tampilan2(){
     cout << "| 4. Edit Studio                                       |" << endl;
     cout << "| 5. Hapus Film                                        |" << endl;
     cout << "| 6. Hapus Studio                                      |" << endl;
+    cout << "| 7. Kembali ke Menu Utama                             |" << endl;
     cout << "========================================================" << endl;
 }
 
@@ -383,28 +384,35 @@ void statistik(ListFilm L){
 }
 
 //Pilihan
+//Pilihan
 void pilih3(ListFilm &L){
-    tampilan2();
     int pilih;
-    cout << "Pilih (1/2/3/4/5/6): ";
-    cin >> pilih;
+    bool kembali = false;
 
-    if (pilih == 1){
-        inputFilm(L);
-    } else if (pilih >= 2 && pilih <= 6 && isEmptyFilm(L)){
-        cout << "Film masih kosong." << endl;
-    } else if (pilih == 2){
-        inputStudio(L);
-    } else if (pilih == 3){
-        editFilm(L);
-    } else if (pilih == 4){
-        editStudio(L);
-    } else if (pilih == 5){
-        deleteFilm(L);
-    } else if (pilih == 6){
-        deleteStudio(L);
-    } else {
-        cout << "Pilihan tidak valid!" << endl;
+    while (!kembali){
+        tampilan2();
+        cout << "Pilih (1/2/3/4/5/6/7): ";
+        cin >> pilih;
+
+        if (pilih == 1){
+            inputFilm(L);
+        } else if (pilih >= 2 && pilih <= 6 && isEmptyFilm(L)){
+            cout << "Film masih kosong." << endl;
+        } else if (pilih == 2){
+            inputStudio(L);
+        } else if (pilih == 3){
+            editFilm(L);
+        } else if (pilih == 4){
+            editStudio(L);
+        } else if (pilih == 5){
+            deleteFilm(L);
+        } else if (pilih == 6){
+            deleteStudio(L);
+        } else if (pilih == 7){
+            kembali = true;
+        } else {
+            cout << "Pilihan tidak valid!" << endl;
+        }
     }
 }
 
